@@ -70,7 +70,7 @@ const App = global.App, Pages = global.Pages, UI = global.UI, Search = global.Se
 ok(App.all().length >= 150, '数据加载：' + App.all().length + ' 条');
 ok(App.byId('c-printf') != null, '按 id 查找 c-printf');
 ok(App.byId('dict-printf') != null, '按 id 查找 dict-printf');
-ok(App.byModule('exam').length === 37, 'exam 模块 37 条');
+ok(App.byModule('exam').length === 70, 'exam 模块 70 条');
 
 /* 高亮 */
 ok(HL.highlight('int a = 1;', 'c').indexOf('tok-kw') > 0, 'C 代码高亮产出关键字 span');

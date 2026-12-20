@@ -203,6 +203,7 @@
         '</div></div>';
     }
     if (e.confusion) h += '<div class="block"><div class="block-label">易混点</div>' + listHTML([e.confusion], 'warn', '≠') + '</div>';
+    if (e.memory) h += '<div class="block"><div class="block-label">记忆口诀</div><p>' + rich(e.memory) + '</p></div>';
     return h;
   }
 
@@ -215,11 +216,12 @@
     var h = '<article class="card ' + (open ? 'open' : '') + '" id="entry-' + esc(entry.id) + '" style="--spine:' + mm.spine + '">';
     h += '<div class="card-head" data-action="toggle-card" data-id="' + esc(entry.id) + '">';
     h += '<div class="grow">';
-    h += '<h3 class="card-title">' + esc(entry.title || entry.word) +
-      (entry.importance ? ' <span class="badge">★' + entry.importance + '</span>' : '') + '</h3>';
+    h += '<h3 class="card-title">' + esc(entry.title || entry.word) + '</h3>';
     if (entry.summary) h += '<p class="card-summary">' + rich(entry.summary) + '</p>';
     h += '<div class="card-meta">' +
       '<span class="badge">' + esc(entry.chapter) + '</span>' +
+      (entry.importance ? stars(entry.importance) : '') +
+      (entry.qtypes || []).map(function (t) { return '<span class="badge">' + esc(t) + '</span>'; }).join('') +
       masteryChip(entry.id) + flagChips(entry) +
       '</div>';
     h += '</div><div class="card-chev">▾</div></div>';

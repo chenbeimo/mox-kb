@@ -300,8 +300,15 @@
 
   var examState = { minStar: 0, qtype: 'all' };
 
+  var EXAM_CH_ORDER = ['计算机基础', '进制与编码', '操作系统', '办公软件', '计算机网络', '多媒体技术', '信息安全', '数据结构', '数据库基础', '程序设计基础', '软件工程与新技术'];
+
   function examPage() {
     var all = App.byModule('exam');
+    all.sort(function (a, b) {
+      var ra = EXAM_CH_ORDER.indexOf(a.chapter); if (ra < 0) ra = 99;
+      var rb = EXAM_CH_ORDER.indexOf(b.chapter); if (rb < 0) rb = 99;
+      return ra - rb;
+    });
     var chapterOrder = [];
     all.forEach(function (e) { if (chapterOrder.indexOf(e.chapter) < 0) chapterOrder.push(e.chapter); });
     var qtypes = [];
