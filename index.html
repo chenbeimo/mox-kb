@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨点知识库 · 专升本学习站</title>
+<meta name="description" content="C语言 · Python · 术语词典 · 计算机专升本章节笔记：可查、可背、可刷题的个人知识库。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6b52'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23f7f3ec'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">墨点知识库</span>
+      <span class="brand-sub">专升本学习站</span>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="主导航">
+      <a href="#/" data-route="/">仪表盘</a>
+      <a href="#/c" data-route="/c">C语言</a>
+      <a href="#/python" data-route="/python">Python</a>
+      <a href="#/dict" data-route="/dict">术语词典</a>
+      <a href="#/exam" data-route="/exam">专升本考点</a>
+      <a href="#/review" data-route="/review">随机复习</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="btn-icon" data-action="open-search" aria-label="搜索（按斜杠键）" title="搜索  /">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button class="btn-icon" data-action="toggle-theme" aria-label="切换深浅色" title="深浅色">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p><strong>墨点知识库</strong> — 本地运行的纯前端学习站。内容保存在 <code>data/</code> 目录，学习记录保存在浏览器本地。</p>
+    <p class="footer-links">
+      <a href="#/c">C语言</a><a href="#/python">Python</a><a href="#/dict">术语词典</a><a href="#/exam">专升本考点</a><a href="#/review">随机复习</a>
+    </p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="#/" data-route="/"><span class="tab-ico">◎</span>首页</a>
+  <a href="#/c" data-route="/c"><span class="tab-ico">C</span>C语言</a>
+  <a href="#/python" data-route="/python"><span class="tab-ico">Py</span>Python</a>
+  <a href="#/dict" data-route="/dict"><span class="tab-ico">词</span>词典</a>
+  <a href="#/exam" data-route="/exam"><span class="tab-ico">考</span>考点</a>
+</nav>
+
+<div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel" role="dialog" aria-label="全局搜索">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="查单词、查知识点、查考点… 例如 printf / 指针 / 进程">
+      <button class="btn-ghost" data-action="close-search">Esc</button>
+    </div>
+    <div class="chip-row search-filters" id="searchFilters">
+      <button class="chip is-on" data-action="sf-type" data-value="all">全部</button>
+      <button class="chip" data-action="sf-type" data-value="c">C语言</button>
+      <button class="chip" data-action="sf-type" data-value="python">Python</button>
+      <button class="chip" data-action="sf-type" data-value="dict">术语</button>
+      <button class="chip" data-action="sf-type" data-value="exam">考点</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="data/c.js"></script>
+<script src="data/python.js"></script>
+<script src="data/dictionary.js"></script>
+<script src="data/exam.js"></script>
+<script src="js/highlight.js"></script>
+<script src="js/store.js"></script>
+<script src="js/search.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/core.js"></script>
+</body>
+</html>
