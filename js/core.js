@@ -234,6 +234,7 @@
         break;
       case 'goto-entry':
         ev.preventDefault();
+        Search.close();
         openEntry(id);
         break;
       case 'scroll-entry': {
